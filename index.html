@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>נשמה שלווה - CBT לביטחון עצמי</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Secular+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #9CB8A0;
+            --sage-light: #C8D9CA;
+            --sage-dark: #7A9E80;
+            --lavender: #B8A9C9;
+            --lavender-light: #D9CFE6;
+            --cream: #FAF7F2;
+            --cream-dark: #EFE9E0;
+            --peach: #E8CFC4;
+            --peach-light: #F5E6DF;
+            --sky: #A8C5D4;
+            --sky-light: #C9DDE8;
+            --rose: #D4A9A9;
+            --rose-light: #ECD4D4;
+            --sand: #D4C9B8;
+            --text-primary: #3D3D3D;
+            --text-secondary: #6B6B6B;
+            --text-muted: #9B9B9B;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(61, 61, 61, 0.06);
+            --shadow-md: 0 4px 16px rgba(61, 61, 61, 0.08);
+            --shadow-lg: 0 8px 32px rgba(61, 61, 61, 0.12);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .bg-decoration { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .bg-circle { position: absolute; border-radius: 50%; opacity: 0.4; }
+        .bg-circle-1 { width: 300px; height: 300px; background-color: var(--sage-light); top: -100px; right: -100px; }
+        .bg-circle-2 { width: 200px; height: 200px; background-color: var(--lavender-light); bottom: 100px; left: -80px; }
+        .bg-circle-3 { width: 150px; height: 150px; background-color: var(--peach-light); top: 40%; right: -50px; }
+
+        .app-container { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100vh; }
+
+        .app-header { background-color: var(--white); padding: 16px 20px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 44px; height: 44px; background-color: var(--sage-light); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .logo-text { font-family: 'Secular One', sans-serif; font-size: 1.4rem; color: var(--text-primary); letter-spacing: -0.5px; }
+        .header-actions { display: flex; gap: 8px; }
+        .icon-btn { width: 42px; height: 42px; border-radius: var(--radius-sm); border: none; background-color: var(--cream); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.25s ease; }
+        .icon-btn:hover { background-color: var(--sage-light); transform: translateY(-2px); }
+
+        .main-content { padding: 20px; padding-bottom: 100px; }
+
+        .hero-section { background-color: var(--white); border-radius: var(--radius-xl); padding: 28px 24px; margin-bottom: 20px; box-shadow: var(--shadow-md); text-align: center; position: relative; overflow: hidden; }
+        .hero-pattern { position: absolute; top: 0; left: 0; right: 0; height: 6px; background-color: var(--sage); }
+        .hero-emoji { font-size: 56px; margin-bottom: 16px; display: inline-block; animation: gentleFloat 4s ease-in-out infinite; }
+        @keyframes gentleFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+        .hero-title { font-family: 'Secular One', sans-serif; font-size: 1.7rem; color: var(--text-primary); margin-bottom: 8px; }
+        .hero-subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 20px; }
+
+        .age-tabs { display: flex; gap: 8px; justify-content: center; background-color: var(--cream); padding: 6px; border-radius: var(--radius-lg); }
+        .age-tab { flex: 1; padding: 12px 8px; border-radius: var(--radius-md); border: none; background-color: transparent; color: var(--text-secondary); font-family: 'Heebo', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .age-tab:hover { background-color: var(--white); }
+        .age-tab.active { background-color: var(--sage); color: var(--white); box-shadow: var(--shadow-sm); }
+        .age-tab-icon { font-size: 20px; }
+
+        .daily-card { background-color: var(--lavender-light); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; position: relative; }
+        .daily-label { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .daily-text { font-family: 'Secular One', sans-serif; font-size: 1.25rem; color: var(--text-primary); line-height: 1.5; }
+        .daily-refresh { position: absolute; top: 16px; left: 16px; width: 36px; height: 36px; border-radius: 50%; border: none; background-color: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .daily-refresh:hover { transform: rotate(180deg); }
+
+        .section { margin-bottom: 24px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .section-title { font-family: 'Secular One', sans-serif; font-size: 1.15rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+
+        .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .quick-card { background-color: var(--white); border-radius: var(--radius-lg); padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease; box-shadow: var(--shadow-sm); border: 2px solid transparent; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+        .quick-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+        .quick-card.breathing::before { background-color: var(--sky); }
+        .quick-card.mandala::before { background-color: var(--lavender); }
+        .quick-card.games::before { background-color: var(--peach); }
+        .quick-card.tips::before { background-color: var(--sage); }
+        .quick-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .quick-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+        .quick-title { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 8px; display: block; }
+        .quick-desc { font-size: 0.8rem; color: var(--text-muted); display: block; line-height: 1.4; }
+
+        .exercise-list { display: flex; flex-direction: column; gap: 10px; }
+        .exercise-item { background-color: var(--white); border-radius: var(--radius-md); padding: 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.3s ease; box-shadow: var(--shadow-sm); border: none; width: 100%; text-align: right; }
+        .exercise-item:hover { transform: translateX(-4px); box-shadow: var(--shadow-md); }
+        .exercise-icon { width: 52px; height: 52px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .exercise-icon.confidence { background-color: var(--sage-light); }
+        .exercise-icon.esteem { background-color: var(--lavender-light); }
+        .exercise-icon.image { background-color: var(--sky-light); }
+        .exercise-icon.awareness { background-color: var(--peach-light); }
+        .exercise-icon.anxiety { background-color: var(--rose-light); }
+        .exercise-content { flex: 1; }
+        .exercise-title { font-weight: 600; font-size: 1rem; color: var(--text-primary); margin-bottom: 2px; }
+        .exercise-desc { font-size: 0.85rem; color: var(--text-secondary); }
+        .exercise-arrow { color: var(--text-muted); font-size: 18px; }
+
+        .emergency-section { background-color: var(--rose-light); border-radius: var(--radius-lg); padding: 20px; margin-top: 8px; }
+        .emergency-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .emergency-title { font-family: 'Secular One', sans-serif; font-size: 1.1rem; color: var(--text-primary); }
+        .emergency-list { display: flex; flex-direction: column; gap: 10px; }
+        .emergency-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius-md); background-color: var(--white); text-decoration: none; color: var(--text-primary); transition: all 0.3s ease; cursor: pointer; }
+        .emergency-item:hover { transform: scale(1.02); box-shadow: var(--shadow-sm); }
+        .emergency-item.whatsapp { background-color: #25D366; color: white; }
+        .emergency-item.red { background-color: #E74C3C; color: white; }
+        .emergency-item.blue { background-color: #3498DB; color: white; }
+        .emergency-item.orange { background-color: #E67E22; color: white; }
+        .emergency-icon { width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; background-color: rgba(255,255,255,0.25); }
+        .emergency-item:not(.whatsapp):not(.red):not(.blue):not(.orange) .emergency-icon { background-color: var(--cream); }
+        .emergency-info { flex: 1; }
+        .emergency-name { font-weight: 600; font-size: 0.95rem; }
+        .emergency-detail { font-size: 0.8rem; opacity: 0.85; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background-color: var(--white); padding: 8px 16px 24px; box-shadow: 0 -4px 20px rgba(61, 61, 61, 0.08); z-index: 100; }
+        .nav-content { max-width: 480px; margin: 0 auto; display: flex; justify-content: space-around; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px; border-radius: var(--radius-md); cursor: pointer; transition: all 0.3s ease; background: none; border: none; color: var(--text-muted); }
+        .nav-item:hover, .nav-item.active { background-color: var(--sage-light); color: var(--text-primary); }
+        .nav-icon { font-size: 22px; }
+        .nav-label { font-size: 0.7rem; font-weight: 600; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(61, 61, 61, 0.4); z-index: 200; align-items: flex-end; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal { background-color: var(--cream); border-radius: var(--radius-xl) var(--radius-xl) 0 0; max-width: 480px; width: 100%; max-height: 92vh; overflow-y: auto; animation: modalSlide 0.35s ease; }
+        @keyframes modalSlide { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+        .modal-handle { width: 40px; height: 5px; background-color: var(--cream-dark); border-radius: 3px; margin: 12px auto; }
+        .modal-header { padding: 8px 20px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background-color: var(--cream); z-index: 10; }
+        .modal-title { font-family: 'Secular One', sans-serif; font-size: 1.3rem; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+        .modal-close { width: 38px; height: 38px; border-radius: 50%; border: none; background-color: var(--cream-dark); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .modal-close:hover { background-color: var(--rose-light); }
+        .modal-body { padding: 0 20px 30px; }
+
+        .breathing-wrapper { text-align: center; padding: 20px 0; }
+        .breathing-visual { position: relative; width: 200px; height: 200px; margin: 0 auto 24px; }
+        .breathing-circle { width: 100%; height: 100%; border-radius: 50%; background-color: var(--sky-light); display: flex; align-items: center; justify-content: center; font-size: 64px; box-shadow: var(--shadow-md); }
+        .breathing-ring { position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px; border: 3px solid var(--sage); border-radius: 50%; opacity: 0.3; }
+        .breathing-instruction { font-family: 'Secular One', sans-serif; font-size: 1.6rem; color: var(--text-primary); margin-bottom: 8px; }
+        .breathing-counter { font-size: 3rem; font-weight: 700; color: var(--sage-dark); }
+        .breathing-hint { color: var(--text-secondary); margin-top: 16px; font-size: 0.95rem; line-height: 1.6; }
+        .breathing-controls { margin-top: 24px; }
+
+        .btn { padding: 14px 32px; border-radius: var(--radius-lg); border: none; font-family: 'Heebo', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary { background-color: var(--sage); color: var(--white); }
+        .btn-primary:hover { background-color: var(--sage-dark); transform: translateY(-2px); }
+        .btn-secondary { background-color: var(--cream-dark); color: var(--text-primary); }
+        .btn-block { width: 100%; }
+
+        .mandala-wrapper { text-align: center; }
+        .mandala-canvas { background-color: var(--white); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm); min-height: 300px; display: flex; align-items: center; justify-content: center; }
+        .mandala-svg { width: 100%; max-width: 280px; height: auto; }
+        .mandala-svg .colorable { cursor: pointer; transition: all 0.2s ease; }
+        .mandala-svg .colorable:hover { filter: brightness(1.1); }
+        .color-picker { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .color-swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--white); cursor: pointer; transition: all 0.3s ease; box-shadow: var(--shadow-sm); }
+        .color-swatch:hover, .color-swatch.active { transform: scale(1.15); box-shadow: var(--shadow-md); }
+        .mandala-nav { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+        .mandala-nav-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background-color: var(--sage-light); cursor: pointer; font-size: 18px; transition: all 0.3s ease; }
+        .mandala-nav-btn:hover { background-color: var(--sage); color: white; }
+
+        .games-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .game-card { background-color: var(--white); border-radius: var(--radius-lg); padding: 24px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease; box-shadow: var(--shadow-sm); border: none; width: 100%; }
+        .game-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .game-icon { font-size: 44px; margin-bottom: 12px; display: block; }
+        .game-title { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); }
+        .game-area { margin-top: 20px; min-height: 200px; }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .memory-card { aspect-ratio: 1; border-radius: var(--radius-sm); background-color: var(--sage); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; transition: all 0.3s ease; border: none; }
+        .memory-card.flipped { background-color: var(--white); box-shadow: var(--shadow-sm); }
+        .memory-card.matched { background-color: var(--sage-light); cursor: default; }
+
+        .cbt-exercise { display: flex; flex-direction: column; gap: 16px; }
+        .cbt-step { background-color: var(--white); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm); }
+        .cbt-step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .cbt-step-num { width: 32px; height: 32px; border-radius: 50%; background-color: var(--sage); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+        .cbt-step-title { font-weight: 600; color: var(--text-primary); font-size: 1rem; }
+        .cbt-textarea { width: 100%; min-height: 90px; border: 2px solid var(--cream-dark); border-radius: var(--radius-sm); padding: 14px; font-family: 'Heebo', sans-serif; font-size: 0.95rem; resize: vertical; transition: all 0.3s ease; line-height: 1.6; }
+        .cbt-textarea:focus { outline: none; border-color: var(--sage); }
+        .cbt-options { display: flex; flex-wrap: wrap; gap: 8px; }
+        .cbt-chip { padding: 10px 16px; border-radius: 20px; border: 2px solid var(--cream-dark); background-color: var(--white); cursor: pointer; transition: all 0.3s ease; font-family: 'Heebo', sans-serif; font-size: 0.85rem; }
+        .cbt-chip:hover { border-color: var(--sage-light); }
+        .cbt-chip.selected { border-color: var(--sage); background-color: var(--sage-light); }
+
+        .tips-list { display: flex; flex-direction: column; gap: 14px; }
+        .tip-card { background-color: var(--white); border-radius: var(--radius-md); padding: 18px; display: flex; gap: 14px; align-items: flex-start; box-shadow: var(--shadow-sm); }
+        .tip-num { width: 32px; height: 32px; border-radius: 50%; background-color: var(--sage); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+        .tip-content { flex: 1; }
+        .tip-title { font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+        .tip-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .contacts-list { display: flex; flex-direction: column; gap: 10px; }
+        .contact-item { background-color: var(--white); border-radius: var(--radius-md); padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm); }
+        .contact-avatar { width: 48px; height: 48px; border-radius: 50%; background-color: var(--lavender-light); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+        .contact-info { flex: 1; cursor: pointer; }
+        .contact-name { font-weight: 600; color: var(--text-primary); }
+        .contact-phone { font-size: 0.85rem; color: var(--text-secondary); }
+        .contact-actions { display: flex; gap: 8px; }
+        .contact-btn { width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s ease; text-decoration: none; }
+        .contact-btn.call { background-color: var(--sage-light); color: var(--text-primary); }
+        .contact-btn.wa { background-color: #25D366; color: white; }
+        .contact-btn.delete { background-color: var(--rose-light); color: var(--text-primary); }
+        .contact-btn:hover { transform: scale(1.1); }
+        .add-contact { width: 100%; padding: 16px; border-radius: var(--radius-md); border: 2px dashed var(--sage); background-color: transparent; color: var(--sage-dark); font-family: 'Heebo', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease; margin-top: 10px; }
+        .add-contact:hover { background-color: var(--sage-light); border-style: solid; }
+
+        .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .share-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 12px; border-radius: var(--radius-md); border: none; background-color: var(--white); cursor: pointer; transition: all 0.3s ease; box-shadow: var(--shadow-sm); }
+        .share-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .share-icon { font-size: 32px; }
+        .share-label { font-size: 0.85rem; color: var(--text-primary); font-weight: 500; }
+
+        .progress-card { background-color: var(--white); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+        .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .progress-label { font-weight: 600; color: var(--text-primary); }
+        .progress-value { font-family: 'Secular One', sans-serif; font-size: 1.1rem; color: var(--sage-dark); }
+        .progress-bar { height: 10px; background-color: var(--cream-dark); border-radius: 5px; overflow: hidden; }
+        .progress-fill { height: 100%; background-color: var(--sage); border-radius: 5px; transition: width 0.5s ease; }
+
+        .toast { position: fixed; bottom: 110px; left: 50%; transform: translateX(-50%) translateY(100px); background-color: var(--text-primary); color: var(--white); padding: 14px 24px; border-radius: var(--radius-md); font-size: 0.95rem; opacity: 0; transition: all 0.35s ease; z-index: 300; max-width: 90%; text-align: center; }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        .input-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 400; }
+        .input-modal.active { display: flex; }
+        .input-modal-content { background: var(--white); border-radius: var(--radius-lg); padding: 24px; width: 90%; max-width: 340px; }
+        .input-modal-title { font-family: 'Secular One', sans-serif; font-size: 1.2rem; margin-bottom: 16px; text-align: center; }
+        .input-modal input { width: 100%; padding: 14px; border: 2px solid var(--cream-dark); border-radius: var(--radius-sm); font-family: 'Heebo', sans-serif; font-size: 1rem; margin-bottom: 12px; }
+        .input-modal input:focus { outline: none; border-color: var(--sage); }
+        .input-modal-btns { display: flex; gap: 10px; }
+        .input-modal-btns button { flex: 1; }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🌿</div>
+                    <span class="logo-text">נשמה שלווה</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="openModal('shareModal')">📤</button>
+                    <button class="icon-btn" onclick="openModal('contactsModal')">👥</button>
+                    <button class="icon-btn" onclick="openModal('progressModal')">📊</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="hero-section">
+                <div class="hero-pattern"></div>
+                <div class="hero-emoji">🦋</div>
+                <h1 class="hero-title">שלום, גיבור/ה!</h1>
+                <p class="hero-subtitle">בחר/י את קבוצת הגיל להתאמה אישית</p>
+                <div class="age-tabs">
+                    <button class="age-tab" onclick="setAge('child', this)"><span class="age-tab-icon">🧒</span><span>ילדים</span></button>
+                    <button class="age-tab active" onclick="setAge('teen', this)"><span class="age-tab-icon">🧑</span><span>נוער</span></button>
+                    <button class="age-tab" onclick="setAge('adult', this)"><span class="age-tab-icon">👨</span><span>מבוגרים</span></button>
+                </div>
+            </section>
+
+            <section class="daily-card">
+                <button class="daily-refresh" onclick="newAffirmation()">🔄</button>
+                <div class="daily-label">✨ האמירה היומית שלך</div>
+                <p class="daily-text" id="dailyAffirmation">"אני מספיק/ה בדיוק כמו שאני"</p>
+            </section>
+
+            <section class="section">
+                <div class="section-header"><h2 class="section-title">⚡ פעולות מהירות</h2></div>
+                <div class="quick-grid">
+                    <button class="quick-card breathing" onclick="openModal('breathingModal')">
+                        <span class="quick-icon">🌬️</span>
+                        <span class="quick-title">תרגיל נשימה</span>
+                        <span class="quick-desc">להרגעה מיידית</span>
+                    </button>
+                    <button class="quick-card mandala" onclick="openModal('mandalaModal')">
+                        <span class="quick-icon">🎨</span>
+                        <span class="quick-title">צביעת מנדלה</span>
+                        <span class="quick-desc">יצירתיות מרגיעה</span>
+                    </button>
+                    <button class="quick-card games" onclick="openModal('gamesModal')">
+                        <span class="quick-icon">🎮</span>
+                        <span class="quick-title">משחקים</span>
+                        <span class="quick-desc">הסחת דעת חיובית</span>
+                    </button>
+                    <button class="quick-card tips" onclick="openModal('tipsModal')">
+                        <span class="quick-icon">💡</span>
+                        <span class="quick-title">טיפים</span>
+                        <span class="quick-desc">לחיזוק הביטחון</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header"><h2 class="section-title">🧠 תרגילי CBT</h2></div>
+                <div class="exercise-list">
+                    <button class="exercise-item" onclick="openModal('confidenceModal')"><div class="exercise-icon confidence">💪</div><div class="exercise-content"><div class="exercise-title">חיזוק ביטחון עצמי</div><div class="exercise-desc">זיהוי והפרכת מחשבות שליליות</div></div><span class="exercise-arrow">←</span></button>
+                    <button class="exercise-item" onclick="openModal('esteemModal')"><div class="exercise-icon esteem">⭐</div><div class="exercise-content"><div class="exercise-title">בניית הערכה עצמית</div><div class="exercise-desc">גילוי החוזקות שלך</div></div><span class="exercise-arrow">←</span></button>
+                    <button class="exercise-item" onclick="openModal('imageModal')"><div class="exercise-icon image">🪞</div><div class="exercise-content"><div class="exercise-title">דימוי עצמי חיובי</div><div class="exercise-desc">לאהוב את עצמך כמו שאת/ה</div></div><span class="exercise-arrow">←</span></button>
+                    <button class="exercise-item" onclick="openModal('awarenessModal')"><div class="exercise-icon awareness">🔍</div><div class="exercise-content"><div class="exercise-title">מודעות עצמית</div><div class="exercise-desc">הכרת הרגשות והצרכים</div></div><span class="exercise-arrow">←</span></button>
+                    <button class="exercise-item" onclick="openModal('anxietyModal')"><div class="exercise-icon anxiety">🌸</div><div class="exercise-content"><div class="exercise-title">ניהול חרדה</div><div class="exercise-desc">כלים להתמודדות עם חרדה</div></div><span class="exercise-arrow">←</span></button>
+                </div>
+            </section>
+
+            <section class="emergency-section">
+                <div class="emergency-header"><span>🆘</span><h3 class="emergency-title">קווי סיוע וחירום</h3></div>
+                <div class="emergency-list">
+                    <a href="https://wa.me/9721201" class="emergency-item whatsapp" target="_blank"><div class="emergency-icon">💬</div><div class="emergency-info"><div class="emergency-name">ער"ן - וואטסאפ</div><div class="emergency-detail">עזרה ראשונה נפשית 24/7</div></div></a>
+                    <div class="emergency-item" onclick="confirmCall('1201', 'ער״ן')"><div class="emergency-icon">📞</div><div class="emergency-info"><div class="emergency-name">ער"ן - 1201</div><div class="emergency-detail">עזרה ראשונה נפשית</div></div></div>
+                    <div class="emergency-item" onclick="confirmCall('*2696', 'סה״ר')"><div class="emergency-icon">🤝</div><div class="emergency-info"><div class="emergency-name">סה"ר - *2696</div><div class="emergency-detail">סיוע רגשי טלפוני</div></div></div>
+                    <div class="emergency-item" onclick="confirmCall('*6838', 'נט״ל')"><div class="emergency-icon">🌈</div><div class="emergency-info"><div class="emergency-name">נט"ל - *6838</div><div class="emergency-detail">קו חירום לילדים ונוער</div></div></div>
+                    <div class="emergency-item red" onclick="confirmCall('101', 'מד״א')"><div class="emergency-icon">🚑</div><div class="emergency-info"><div class="emergency-name">מד"א - 101</div><div class="emergency-detail">אמבולנס וחירום רפואי</div></div></div>
+                    <div class="emergency-item blue" onclick="confirmCall('100', 'משטרה')"><div class="emergency-icon">🚔</div><div class="emergency-info"><div class="emergency-name">משטרה - 100</div><div class="emergency-detail">משטרת ישראל</div></div></div>
+                    <div class="emergency-item orange" onclick="confirmCall('102', 'כיבוי אש')"><div class="emergency-icon">🚒</div><div class="emergency-info"><div class="emergency-name">כיבוי אש - 102</div><div class="emergency-detail">שריפות וחילוץ</div></div></div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-content">
+                <button class="nav-item active" onclick="setNav(this)"><span class="nav-icon">🏠</span><span class="nav-label">בית</span></button>
+                <button class="nav-item" onclick="setNav(this); openModal('gamesModal')"><span class="nav-icon">🎮</span><span class="nav-label">משחקים</span></button>
+                <button class="nav-item" onclick="setNav(this); openModal('breathingModal')"><span class="nav-icon">🌬️</span><span class="nav-label">נשימה</span></button>
+                <button class="nav-item" onclick="setNav(this); openModal('progressModal')"><span class="nav-icon">📊</span><span class="nav-label">התקדמות</span></button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Breathing Modal -->
+    <div class="modal-overlay" id="breathingModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">🌬️ תרגיל נשימה</h3><button class="modal-close" onclick="closeModal('breathingModal')">✕</button></div><div class="modal-body"><div class="breathing-wrapper"><div class="breathing-visual"><div class="breathing-ring"></div><div class="breathing-circle" id="breathCircle">🌸</div></div><div class="breathing-instruction" id="breathText">מוכנים?</div><div class="breathing-counter" id="breathCount">4</div><p class="breathing-hint">נשימה עמוקה מפעילה את מערכת העצבים ועוזרת להרגיע</p><div class="breathing-controls"><button class="btn btn-primary" id="breathBtn" onclick="startBreathing()">התחל תרגיל</button></div></div></div></div></div>
+
+    <!-- Mandala Modal -->
+    <div class="modal-overlay" id="mandalaModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">🎨 צביעת מנדלה</h3><button class="modal-close" onclick="closeModal('mandalaModal')">✕</button></div><div class="modal-body"><div class="mandala-wrapper"><div class="mandala-nav"><button class="mandala-nav-btn" onclick="prevMandala()">→</button><span id="mandalaCounter" style="padding: 8px 16px; font-weight: 600;">1 / 5</span><button class="mandala-nav-btn" onclick="nextMandala()">←</button></div><div class="mandala-canvas" id="mandalaCanvas"></div><div class="color-picker"><button class="color-swatch active" style="background-color: #9CB8A0" onclick="pickColor('#9CB8A0', this)"></button><button class="color-swatch" style="background-color: #B8A9C9" onclick="pickColor('#B8A9C9', this)"></button><button class="color-swatch" style="background-color: #A8C5D4" onclick="pickColor('#A8C5D4', this)"></button><button class="color-swatch" style="background-color: #E8CFC4" onclick="pickColor('#E8CFC4', this)"></button><button class="color-swatch" style="background-color: #D4A9A9" onclick="pickColor('#D4A9A9', this)"></button><button class="color-swatch" style="background-color: #F5D5E0" onclick="pickColor('#F5D5E0', this)"></button><button class="color-swatch" style="background-color: #FFE5B4" onclick="pickColor('#FFE5B4', this)"></button><button class="color-swatch" style="background-color: #C9E4DE" onclick="pickColor('#C9E4DE', this)"></button></div><button class="btn btn-secondary btn-block" onclick="resetMandala()">🔄 איפוס</button></div></div></div></div>
+
+    <!-- Games Modal -->
+    <div class="modal-overlay" id="gamesModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">🎮 משחקים מרגיעים</h3><button class="modal-close" onclick="closeModal('gamesModal')">✕</button></div><div class="modal-body"><div class="games-wrapper"><button class="game-card" onclick="startMemoryGame()"><span class="game-icon">🧩</span><span class="game-title">משחק זיכרון</span></button><button class="game-card" onclick="startBubbleGame()"><span class="game-icon">🫧</span><span class="game-title">פיצוץ בועות</span></button><button class="game-card" onclick="startColorMatch()"><span class="game-icon">🎯</span><span class="game-title">התאמת צבעים</span></button><button class="game-card" onclick="startWhiteNoise()"><span class="game-icon">🌊</span><span class="game-title">גלים מרגיעים</span></button></div><div class="game-area" id="gameArea"></div></div></div></div>
+
+    <!-- Tips Modal -->
+    <div class="modal-overlay" id="tipsModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">💡 טיפים לחיזוק הביטחון</h3><button class="modal-close" onclick="closeModal('tipsModal')">✕</button></div><div class="modal-body"><div class="tips-list" id="tipsList"></div></div></div></div>
+
+    <!-- CBT Confidence Modal -->
+    <div class="modal-overlay" id="confidenceModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">💪 חיזוק ביטחון עצמי</h3><button class="modal-close" onclick="closeModal('confidenceModal')">✕</button></div><div class="modal-body"><div class="cbt-exercise"><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">1</div><div class="cbt-step-title">זהה את המחשבה השלילית</div></div><textarea class="cbt-textarea" placeholder="מה המחשבה השלילית שעולה לך?"></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">2</div><div class="cbt-step-title">איזה עיוות חשיבה זה?</div></div><div class="cbt-options"><button class="cbt-chip" onclick="toggleChip(this)">הכללת יתר</button><button class="cbt-chip" onclick="toggleChip(this)">קריאת מחשבות</button><button class="cbt-chip" onclick="toggleChip(this)">חשיבה שחור-לבן</button><button class="cbt-chip" onclick="toggleChip(this)">הגדלה/הקטנה</button><button class="cbt-chip" onclick="toggleChip(this)">ניבוי עתיד</button><button class="cbt-chip" onclick="toggleChip(this)">פילטר שלילי</button><button class="cbt-chip" onclick="toggleChip(this)">פסילת החיובי</button><button class="cbt-chip" onclick="toggleChip(this)">קפיצה למסקנות</button><button class="cbt-chip" onclick="toggleChip(this)">חשיבה רגשית</button><button class="cbt-chip" onclick="toggleChip(this)">הצהרות "חייב"</button><button class="cbt-chip" onclick="toggleChip(this)">הדבקת תוויות</button><button class="cbt-chip" onclick="toggleChip(this)">האשמה עצמית</button><button class="cbt-chip" onclick="toggleChip(this)">האשמת אחרים</button><button class="cbt-chip" onclick="toggleChip(this)">קטסטרופיזציה</button><button class="cbt-chip" onclick="toggleChip(this)">השוואה לאחרים</button></div></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">3</div><div class="cbt-step-title">מה הראיות נגד המחשבה?</div></div><textarea class="cbt-textarea" placeholder="חשוב/י על מקרים שמפריכים את המחשבה..."></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">4</div><div class="cbt-step-title">מחשבה מאוזנת חדשה</div></div><textarea class="cbt-textarea" placeholder="כתוב/י מחשבה ריאלית יותר..."></textarea></div><button class="btn btn-primary btn-block" onclick="saveExercise('confidence')">💾 שמור תרגיל</button></div></div></div></div>
+
+    <!-- Other CBT Modals -->
+    <div class="modal-overlay" id="esteemModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">⭐ בניית הערכה עצמית</h3><button class="modal-close" onclick="closeModal('esteemModal')">✕</button></div><div class="modal-body"><div class="cbt-exercise"><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">1</div><div class="cbt-step-title">3 דברים שאני טוב/ה בהם</div></div><textarea class="cbt-textarea" placeholder="1. &#10;2. &#10;3. "></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">2</div><div class="cbt-step-title">הישג שאני גאה בו</div></div><textarea class="cbt-textarea" placeholder="תאר/י הישג שהשגת..."></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">3</div><div class="cbt-step-title">מכתב לעצמי</div></div><textarea class="cbt-textarea" placeholder="כתוב/י מכתב עידוד לעצמך..." style="min-height: 120px;"></textarea></div><button class="btn btn-primary btn-block" onclick="saveExercise('esteem')">💾 שמור תרגיל</button></div></div></div></div>
+
+    <div class="modal-overlay" id="imageModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">🪞 דימוי עצמי חיובי</h3><button class="modal-close" onclick="closeModal('imageModal')">✕</button></div><div class="modal-body"><div class="cbt-exercise"><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">1</div><div class="cbt-step-title">מה אני אוהב/ת בעצמי?</div></div><textarea class="cbt-textarea" placeholder="רשום/י דברים שאת/ה מעריך/ה..."></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">2</div><div class="cbt-step-title">מה הגוף שלי מאפשר לי?</div></div><textarea class="cbt-textarea" placeholder="חשוב/י על כל מה שהגוף עושה בשבילך..."></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">3</div><div class="cbt-step-title">אמירה מעצימה לעצמי</div></div><textarea class="cbt-textarea" placeholder="משפט חיובי לכל בוקר..."></textarea></div><button class="btn btn-primary btn-block" onclick="saveExercise('image')">💾 שמור תרגיל</button></div></div></div></div>
+
+    <div class="modal-overlay" id="awarenessModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">🔍 מודעות עצמית</h3><button class="modal-close" onclick="closeModal('awarenessModal')">✕</button></div><div class="modal-body"><div class="cbt-exercise"><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">1</div><div class="cbt-step-title">איך אני מרגיש/ה עכשיו?</div></div><div class="cbt-options"><button class="cbt-chip" onclick="toggleChip(this)">😊 שמח/ה</button><button class="cbt-chip" onclick="toggleChip(this)">😢 עצוב/ה</button><button class="cbt-chip" onclick="toggleChip(this)">😰 חרד/ה</button><button class="cbt-chip" onclick="toggleChip(this)">😤 כועס/ת</button><button class="cbt-chip" onclick="toggleChip(this)">😌 רגוע/ה</button><button class="cbt-chip" onclick="toggleChip(this)">😕 מבולבל/ת</button></div></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">2</div><div class="cbt-step-title">מה גרם לרגש הזה?</div></div><textarea class="cbt-textarea" placeholder="תאר/י את המצב או האירוע..."></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">3</div><div class="cbt-step-title">מה אני צריך/ה עכשיו?</div></div><textarea class="cbt-textarea" placeholder="מה יעזור לי להרגיש טוב יותר?"></textarea></div><button class="btn btn-primary btn-block" onclick="saveExercise('awareness')">💾 שמור תרגיל</button></div></div></div></div>
+
+    <div class="modal-overlay" id="anxietyModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">🌸 ניהול חרדה</h3><button class="modal-close" onclick="closeModal('anxietyModal')">✕</button></div><div class="modal-body"><div class="cbt-exercise"><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">1</div><div class="cbt-step-title">מה מדאיג אותי עכשיו?</div></div><textarea class="cbt-textarea" placeholder="תאר/י את הדאגה..."></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">2</div><div class="cbt-step-title">תרגיל הארקה 5-4-3-2-1</div></div><textarea class="cbt-textarea" placeholder="5 דברים שאני רואה:&#10;4 דברים שאני שומע:&#10;3 דברים שאני מרגיש:&#10;2 דברים שאני מריח:&#10;1 דבר שאני טועם:" style="min-height: 140px;"></textarea></div><div class="cbt-step"><div class="cbt-step-header"><div class="cbt-step-num">3</div><div class="cbt-step-title">מה התרחיש הסביר?</div></div><textarea class="cbt-textarea" placeholder="הגרוע ביותר:&#10;הסביר ביותר:&#10;הטוב ביותר:"></textarea></div><button class="btn btn-primary btn-block" onclick="saveExercise('anxiety')">💾 שמור תרגיל</button></div></div></div></div>
+
+    <!-- Contacts Modal -->
+    <div class="modal-overlay" id="contactsModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">👥 אנשי קשר תומכים</h3><button class="modal-close" onclick="closeModal('contactsModal')">✕</button></div><div class="modal-body"><div class="contacts-list" id="contactsList"></div><button class="add-contact" onclick="showAddContactModal()">➕ הוסף איש קשר</button></div></div></div>
+
+    <!-- Share Modal -->
+    <div class="modal-overlay" id="shareModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">📤 שיתוף</h3><button class="modal-close" onclick="closeModal('shareModal')">✕</button></div><div class="modal-body"><div class="share-grid"><button class="share-btn" onclick="shareApp('whatsapp')"><span class="share-icon">💬</span><span class="share-label">וואטסאפ</span></button><button class="share-btn" onclick="shareApp('copy')"><span class="share-icon">📋</span><span class="share-label">העתק</span></button><button class="share-btn" onclick="shareApp('email')"><span class="share-icon">📧</span><span class="share-label">אימייל</span></button></div></div></div></div>
+
+    <!-- Progress Modal -->
+    <div class="modal-overlay" id="progressModal"><div class="modal"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">📊 ההתקדמות שלי</h3><button class="modal-close" onclick="closeModal('progressModal')">✕</button></div><div class="modal-body"><div class="progress-card"><div class="progress-header"><span class="progress-label">תרגילים שהושלמו</span><span class="progress-value" id="exerciseCount">0</span></div><div class="progress-bar"><div class="progress-fill" id="exerciseBar" style="width: 0%"></div></div></div><button class="btn btn-secondary btn-block" style="margin-bottom: 12px;" onclick="exportDataTxt()">📄 ייצוא לטקסט (TXT)</button><button class="btn btn-primary btn-block" onclick="exportDataExcel()">📊 ייצוא לאקסל (CSV)</button></div></div></div>
+
+    <!-- Call Confirmation Modal -->
+    <div class="modal-overlay" id="callModal"><div class="modal" style="max-height: auto;"><div class="modal-handle"></div><div class="modal-header"><h3 class="modal-title">📞 התקשרות</h3><button class="modal-close" onclick="closeModal('callModal')">✕</button></div><div class="modal-body" style="text-align: center; padding-bottom: 30px;"><p style="font-size: 1.1rem; margin-bottom: 20px;" id="callConfirmText">האם לחייג?</p><div style="display: flex; gap: 12px; justify-content: center;"><button class="btn btn-primary" onclick="executeCall()">כן, התקשר</button><button class="btn btn-secondary" onclick="closeModal('callModal')">ביטול</button></div></div></div></div>
+
+    <!-- Input Modal for Contacts -->
+    <div class="input-modal" id="inputModal"><div class="input-modal-content"><div class="input-modal-title" id="inputModalTitle">הוסף איש קשר</div><input type="text" id="inputName" placeholder="שם" dir="rtl"><input type="tel" id="inputPhone" placeholder="מספר טלפון" dir="ltr"><div class="input-modal-btns"><button class="btn btn-primary" onclick="saveContact()">שמור</button><button class="btn btn-secondary" onclick="closeInputModal()">ביטול</button></div></div></div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="input-modal" id="deleteModal"><div class="input-modal-content"><div class="input-modal-title">האם למחוק את איש הקשר?</div><div class="input-modal-btns"><button class="btn btn-primary" style="background-color: var(--rose);" onclick="confirmDeleteContact()">מחק</button><button class="btn btn-secondary" onclick="closeDeleteModal()">ביטול</button></div></div></div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let currentAge = 'teen', currentColor = '#9CB8A0', breathingActive = false, breathingInterval = null;
+        let pendingCallNumber = '', audioContext = null, noiseNode = null, noiseGain = null, noiseActive = false;
+        let currentMandala = 0, editingContactIndex = -1, deletingContactIndex = -1;
+
+        const affirmations = {
+            child: ['"אני מיוחד/ת!"', '"לטעות זה בסדר!"', '"יש לי כוחות על!"', '"אני אהוב/ה!"', '"החיוך שלי מאיר!"'],
+            teen: ['"אני מספיק/ה בדיוק כמו שאני"', '"הדעה שלי חשובה"', '"אני בדרך להיות הטוב ביותר"', '"הרגשות שלי תקפים"', '"אני בוחר/ת להאמין בעצמי"'],
+            adult: ['"אני אחראי/ת לאושר שלי"', '"אני ראוי/ה לאהבה"', '"הכוח לשינוי בתוכי"', '"כל יום הוא הזדמנות"', '"אני מקבל/ת את עצמי באהבה"']
+        };
+
+        const tips = {
+            child: [{ title: 'נשימות קסומות', text: 'כשמרגישים לחץ, נושמים עמוק כמו מנפחים בלון!' }, { title: 'סופר גיבור פנימי', text: 'לכל אחד יש כוחות על! מה הכוח שלך?' }, { title: 'חיבוקים עוזרים', text: 'חיבוק יכול לעזור להרגיש טוב יותר!' }],
+            teen: [{ title: 'התחל/י עם הצלחות קטנות', text: 'כל הצלחה בונה ביטחון!' }, { title: 'דבר/י עם עצמך בעדינות', text: 'החלף/י מחשבות ביקורתיות במחשבות תומכות.' }, { title: 'התמקד/י בחוזקות', text: 'כתוב/י 3 דברים שאת/ה עושה טוב.' }, { title: 'הפסקות מרשתות', text: 'זה עוזר לראות את המציאות בצורה בריאה יותר.' }],
+            adult: [{ title: 'קבל/י את עצמך', text: 'קבלה עצמית היא הבסיס לביטחון.' }, { title: 'הצב/י גבולות', text: 'להגיד "לא" זה חלק מאהבה עצמית.' }, { title: 'תרגל/י חמלה עצמית', text: 'התייחס/י לעצמך כמו לחבר טוב.' }]
+        };
+
+        const mandalas = [
+            `<svg class="mandala-svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#EFE9E0" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="none" stroke="#D9CFE6" stroke-width="1.5"/><circle cx="100" cy="100" r="45" fill="none" stroke="#C8D9CA" stroke-width="1"/><circle cx="100" cy="100" r="15" fill="#FAF7F2" class="colorable"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="100" cy="65" rx="12" ry="30" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5].map(a=>`<ellipse cx="100" cy="50" rx="8" ry="22" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[0,60,120,180,240,300].map(a=>`<circle cx="100" cy="30" r="10" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}</svg>`,
+            `<svg class="mandala-svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#EFE9E0" stroke-width="2"/><circle cx="100" cy="100" r="20" fill="#FAF7F2" class="colorable"/>${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<polygon points="100,100 90,60 100,30 110,60" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[15,45,75,105,135,165,195,225,255,285,315,345].map(a=>`<circle cx="100" cy="45" r="8" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[0,60,120,180,240,300].map(a=>`<rect x="95" y="15" width="10" height="25" rx="5" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="60" fill="none" stroke="#D9CFE6" stroke-width="1.5"/></svg>`,
+            `<svg class="mandala-svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#F5D5E0" stroke-width="2"/><circle cx="100" cy="100" r="18" fill="#FAF7F2" class="colorable"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M100,70 C90,55 70,55 70,75 C70,90 100,105 100,105 C100,105 130,90 130,75 C130,55 110,55 100,70" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100) scale(0.6) translate(67 67)"/>`).join('')}${[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5].map(a=>`<circle cx="100" cy="40" r="12" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[0,90,180,270].map(a=>`<ellipse cx="100" cy="25" rx="6" ry="15" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="70" fill="none" stroke="#ECD4D4" stroke-width="1.5"/></svg>`,
+            `<svg class="mandala-svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#C9E4DE" stroke-width="2"/><ellipse cx="100" cy="100" rx="10" ry="15" fill="#FAF7F2" class="colorable"/>${[0,90,180,270].map(a=>`<ellipse cx="60" cy="70" rx="35" ry="25" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[0,90,180,270].map(a=>`<ellipse cx="55" cy="85" rx="20" ry="15" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[45,135,225,315].map(a=>`<circle cx="100" cy="50" r="15" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="100" cy="25" r="8" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}</svg>`,
+            `<svg class="mandala-svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#FFE5B4" stroke-width="2"/><circle cx="100" cy="100" r="25" fill="#FAF7F2" class="colorable"/>${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<polygon points="100,70 95,40 100,20 105,40" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[15,45,75,105,135,165,195,225,255,285,315,345].map(a=>`<ellipse cx="100" cy="55" rx="8" ry="20" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}${[0,60,120,180,240,300].map(a=>`<circle cx="100" cy="15" r="10" fill="#FAF7F2" class="colorable" transform="rotate(${a} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="50" fill="none" stroke="#E8CFC4" stroke-width="1.5"/><circle cx="100" cy="100" r="75" fill="none" stroke="#D9CFE6" stroke-width="1"/></svg>`
+        ];
+
+        function loadTips() { document.getElementById('tipsList').innerHTML = tips[currentAge].map((t, i) => `<div class="tip-card"><div class="tip-num">${i + 1}</div><div class="tip-content"><div class="tip-title">${t.title}</div><div class="tip-text">${t.text}</div></div></div>`).join(''); }
+
+        let contacts = JSON.parse(localStorage.getItem('cbtContacts') || '[]');
+        if (!contacts.length) { contacts = [{ name: 'אמא', phone: '050-1234567', avatar: '👩' }, { name: 'חבר/ה', phone: '052-7654321', avatar: '🧑' }]; localStorage.setItem('cbtContacts', JSON.stringify(contacts)); }
+
+        function loadContacts() { document.getElementById('contactsList').innerHTML = contacts.map((c, i) => `<div class="contact-item"><div class="contact-avatar">${c.avatar}</div><div class="contact-info" onclick="showEditContactModal(${i})"><div class="contact-name">${c.name}</div><div class="contact-phone">${c.phone}</div></div><div class="contact-actions"><button class="contact-btn call" onclick="callContact('${c.phone}')">📞</button><button class="contact-btn wa" onclick="waContact('${c.phone}')">💬</button><button class="contact-btn delete" onclick="showDeleteModal(${i})">🗑️</button></div></div>`).join(''); }
+        function callContact(phone) { const cleanPhone = phone.replace(/-/g, ''); window.location.href = 'tel:' + cleanPhone; }
+        function waContact(phone) { const cleanPhone = phone.replace(/-/g, '').replace(/^0/, ''); window.open('https://wa.me/972' + cleanPhone, '_blank'); }
+
+        function showAddContactModal() { editingContactIndex = -1; document.getElementById('inputModalTitle').textContent = 'הוסף איש קשר'; document.getElementById('inputName').value = ''; document.getElementById('inputPhone').value = ''; document.getElementById('inputModal').classList.add('active'); document.getElementById('inputName').focus(); }
+        function showEditContactModal(i) { editingContactIndex = i; const c = contacts[i]; document.getElementById('inputModalTitle').textContent = 'ערוך איש קשר'; document.getElementById('inputName').value = c.name; document.getElementById('inputPhone').value = c.phone; document.getElementById('inputModal').classList.add('active'); document.getElementById('inputName').focus(); }
+        function closeInputModal() { document.getElementById('inputModal').classList.remove('active'); editingContactIndex = -1; }
+        function saveContact() { const name = document.getElementById('inputName').value.trim(), phone = document.getElementById('inputPhone').value.trim(); if (!name) { showToast('נא להזין שם'); return; } if (!phone) { showToast('נא להזין מספר'); return; } const avatars = ['👤', '👩', '👨', '🧑', '👧', '👦', '🧓', '👵', '👴', '💁', '🙋']; if (editingContactIndex === -1) { contacts.push({ name, phone, avatar: avatars[Math.floor(Math.random() * avatars.length)] }); showToast('איש קשר נוסף! ✓'); } else { contacts[editingContactIndex].name = name; contacts[editingContactIndex].phone = phone; showToast('עודכן! ✓'); } localStorage.setItem('cbtContacts', JSON.stringify(contacts)); loadContacts(); closeInputModal(); }
+        function showDeleteModal(i) { deletingContactIndex = i; document.getElementById('deleteModal').classList.add('active'); }
+        function closeDeleteModal() { document.getElementById('deleteModal').classList.remove('active'); deletingContactIndex = -1; }
+        function confirmDeleteContact() { if (deletingContactIndex >= 0) { contacts.splice(deletingContactIndex, 1); localStorage.setItem('cbtContacts', JSON.stringify(contacts)); loadContacts(); showToast('נמחק!'); } closeDeleteModal(); }
+
+        function confirmCall(number, name) { pendingCallNumber = number; document.getElementById('callConfirmText').textContent = `האם לחייג ל${name} (${number})?`; openModal('callModal'); }
+        function executeCall() { closeModal('callModal'); window.location.href = 'tel:' + pendingCallNumber; }
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; if (id === 'mandalaModal') loadMandala(); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; if (id === 'breathingModal') stopBreathing(); if (id === 'gamesModal') stopWhiteNoise(); }
+        document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) { o.classList.remove('active'); document.body.style.overflow = 'auto'; stopWhiteNoise(); } }));
+
+        function setAge(age, btn) { currentAge = age; document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active')); btn.classList.add('active'); newAffirmation(); loadTips(); showToast('עודכן!'); }
+        function setNav(btn) { document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); btn.classList.add('active'); }
+        function newAffirmation() { const list = affirmations[currentAge]; document.getElementById('dailyAffirmation').textContent = list[Math.floor(Math.random() * list.length)]; }
+
+        function loadMandala() { document.getElementById('mandalaCanvas').innerHTML = mandalas[currentMandala]; document.getElementById('mandalaCounter').textContent = `${currentMandala + 1} / ${mandalas.length}`; document.querySelectorAll('.colorable').forEach(el => el.addEventListener('click', () => el.setAttribute('fill', currentColor))); }
+        function nextMandala() { currentMandala = (currentMandala + 1) % mandalas.length; loadMandala(); }
+        function prevMandala() { currentMandala = (currentMandala - 1 + mandalas.length) % mandalas.length; loadMandala(); }
+        function resetMandala() { loadMandala(); showToast('אופס! 🔄'); }
+        function pickColor(color, btn) { currentColor = color; document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active')); btn.classList.add('active'); }
+
+        function startBreathing() { if (breathingActive) { stopBreathing(); return; } breathingActive = true; document.getElementById('breathBtn').textContent = 'עצור'; runBreathingCycle(); }
+        function stopBreathing() { breathingActive = false; clearInterval(breathingInterval); document.getElementById('breathBtn').textContent = 'התחל תרגיל'; document.getElementById('breathText').textContent = 'מוכנים?'; document.getElementById('breathCount').textContent = '4'; const circle = document.getElementById('breathCircle'); circle.style.transition = ''; circle.style.transform = ''; circle.style.backgroundColor = ''; }
+        function runBreathingCycle() { const phases = ['inhale', 'hold', 'exhale'], names = ['שאפו...', 'החזיקו...', 'נשפו...'], colors = ['#C8D9CA', '#D9CFE6', '#F5E6DF']; let p = 0, c = 4; function updatePhase() { const circle = document.getElementById('breathCircle'); circle.style.backgroundColor = colors[p]; if (phases[p] === 'inhale') { circle.style.transition = 'all 4s ease-in-out'; circle.style.transform = 'scale(1.25)'; } else if (phases[p] === 'hold') { circle.style.transition = 'none'; circle.style.transform = 'scale(1.25)'; } else if (phases[p] === 'exhale') { circle.style.transition = 'all 4s ease-in-out'; circle.style.transform = 'scale(0.85)'; } document.getElementById('breathText').textContent = names[p]; document.getElementById('breathCount').textContent = c; } updatePhase(); breathingInterval = setInterval(() => { if (!breathingActive) return; c--; if (c === 0) { p = (p + 1) % 3; c = 4; updatePhase(); } else { document.getElementById('breathCount').textContent = c; } }, 1000); }
+
+        function toggleChip(btn) { btn.classList.toggle('selected'); }
+        function saveExercise(type) { const exercises = JSON.parse(localStorage.getItem('cbtExercises') || '[]'); exercises.push({ type, date: new Date().toISOString() }); localStorage.setItem('cbtExercises', JSON.stringify(exercises)); updateProgress(); showToast('נשמר! 🎉'); setTimeout(() => closeModal(type + 'Modal'), 800); }
+        function updateProgress() { const count = JSON.parse(localStorage.getItem('cbtExercises') || '[]').length; document.getElementById('exerciseCount').textContent = count; document.getElementById('exerciseBar').style.width = Math.min(count * 10, 100) + '%'; }
+
+        function startMemoryGame() { stopWhiteNoise(); const area = document.getElementById('gameArea'), emojis = ['🌸', '🌿', '🦋', '⭐', '🌈', '💜', '🌸', '🌿', '🦋', '⭐', '🌈', '💜'].sort(() => Math.random() - 0.5); area.innerHTML = '<div class="memory-grid">' + emojis.map(e => `<button class="memory-card" data-emoji="${e}" onclick="flipMemory(this)">❓</button>`).join('') + '</div>'; flipped = []; matched = 0; }
+        let flipped = [], matched = 0;
+        function flipMemory(card) { if (flipped.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return; card.classList.add('flipped'); card.textContent = card.dataset.emoji; flipped.push(card); if (flipped.length === 2) { setTimeout(() => { if (flipped[0].dataset.emoji === flipped[1].dataset.emoji) { flipped.forEach(c => c.classList.add('matched')); matched++; if (matched === 6) { showToast('כל הכבוד! 🎉'); matched = 0; } } else { flipped.forEach(c => { c.classList.remove('flipped'); c.textContent = '❓'; }); } flipped = []; }, 800); } }
+
+        function startBubbleGame() { stopWhiteNoise(); const area = document.getElementById('gameArea'); area.innerHTML = '<div id="bubbleZone" style="height:250px;position:relative;background:var(--sky-light);border-radius:var(--radius-lg);overflow:hidden;"></div>'; const zone = document.getElementById('bubbleZone'); if (!document.getElementById('bubbleStyle')) { const style = document.createElement('style'); style.id = 'bubbleStyle'; style.textContent = '@keyframes bubbleRise { to { transform: translateY(-300px); } }'; document.head.appendChild(style); } function spawn() { const b = document.createElement('div'); b.style.cssText = `position:absolute;width:45px;height:45px;border-radius:50%;background:var(--lavender-light);left:${Math.random() * 85}%;bottom:-50px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;animation:bubbleRise 3.5s linear forwards;`; b.textContent = '🫧'; b.onclick = () => { b.style.transform = 'scale(1.5)'; b.style.opacity = '0'; setTimeout(() => b.remove(), 200); }; zone.appendChild(b); setTimeout(() => b.remove(), 3500); } const interval = setInterval(spawn, 700); setTimeout(() => { clearInterval(interval); showToast('משחק הסתיים!'); }, 25000); }
+
+        function startColorMatch() { stopWhiteNoise(); const area = document.getElementById('gameArea'), colors = ['#9CB8A0', '#B8A9C9', '#A8C5D4', '#E8CFC4', '#D4A9A9'], target = colors[Math.floor(Math.random() * colors.length)]; area.innerHTML = `<div style="text-align:center;padding:20px;"><p style="margin-bottom:15px;font-weight:600;">מצא את הצבע התואם:</p><div style="width:60px;height:60px;border-radius:50%;background:${target};margin:0 auto 20px;box-shadow:var(--shadow-md);"></div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">${colors.sort(() => Math.random() - 0.5).map(c => `<button onclick="checkColor('${c}','${target}',this)" style="width:50px;height:50px;border-radius:50%;background:${c};border:none;cursor:pointer;transition:all 0.3s;"></button>`).join('')}</div></div>`; }
+        function checkColor(picked, target, btn) { if (picked === target) { btn.style.transform = 'scale(1.3)'; showToast('מצוין! 🎯'); setTimeout(startColorMatch, 1000); } else { btn.style.opacity = '0.3'; } }
+
+        function startWhiteNoise() { const area = document.getElementById('gameArea'); if (noiseActive) { stopWhiteNoise(); area.innerHTML = ''; return; } area.innerHTML = `<div style="text-align:center;padding:30px;background:var(--sky-light);border-radius:var(--radius-lg);"><div style="font-size:64px;margin-bottom:16px;animation:gentleFloat 3s ease-in-out infinite;">🌊</div><p style="font-family:'Secular One',sans-serif;font-size:1.2rem;color:var(--text-primary);margin-bottom:8px;">רעש לבן - גלים מרגיעים</p><p style="color:var(--text-secondary);margin-bottom:20px;">נשימה עמוקה... הרגעה...</p><div style="display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:16px;"><span>🔈</span><input type="range" id="noiseVolume" min="0" max="100" value="50" style="width:150px;" onchange="changeNoiseVolume(this.value)"><span>🔊</span></div><button class="btn btn-primary" onclick="stopWhiteNoise(); document.getElementById('gameArea').innerHTML='';">⏹️ עצור</button></div>`; try { audioContext = new (window.AudioContext || window.webkitAudioContext)(); const bufferSize = 2 * audioContext.sampleRate, noiseBuffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate), output = noiseBuffer.getChannelData(0); let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0; for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; b0=0.99886*b0+white*0.0555179; b1=0.99332*b1+white*0.0750759; b2=0.96900*b2+white*0.1538520; b3=0.86650*b3+white*0.3104856; b4=0.55000*b4+white*0.5329522; b5=-0.7616*b5-white*0.0168980; output[i]=(b0+b1+b2+b3+b4+b5+b6+white*0.5362)*0.11; b6=white*0.115926; } noiseNode = audioContext.createBufferSource(); noiseNode.buffer = noiseBuffer; noiseNode.loop = true; noiseGain = audioContext.createGain(); noiseGain.gain.value = 0.5; const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 500; noiseNode.connect(filter); filter.connect(noiseGain); noiseGain.connect(audioContext.destination); noiseNode.start(); noiseActive = true; showToast('🌊 גלים מרגיעים'); } catch (e) { showToast('לא ניתן להפעיל אודיו'); } }
+        function changeNoiseVolume(value) { if (noiseGain) noiseGain.gain.value = value / 100; }
+        function stopWhiteNoise() { if (noiseNode) { try { noiseNode.stop(); } catch(e) {} noiseNode = null; } if (audioContext) { try { audioContext.close(); } catch(e) {} audioContext = null; } noiseGain = null; noiseActive = false; }
+
+        function shareApp(method) { const text = 'גיליתי אפליקציה מדהימה לביטחון עצמי! 🌿 נשמה שלווה'; if (method === 'whatsapp') window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank'); else if (method === 'copy') { navigator.clipboard.writeText(text); showToast('הועתק! ✓'); } else if (method === 'email') window.open(`mailto:?subject=נשמה שלווה&body=${encodeURIComponent(text)}`); closeModal('shareModal'); }
+
+        function exportDataTxt() { const exercises = JSON.parse(localStorage.getItem('cbtExercises') || '[]'); let txt = '═══════════════════════════════════════\n         נשמה שלווה - דוח התקדמות\n═══════════════════════════════════════\n\n'; txt += `תאריך ייצוא: ${new Date().toLocaleDateString('he-IL')}\nסה"כ תרגילים: ${exercises.length}\n\n───────────────────────────────────────\n              תרגילים שבוצעו\n───────────────────────────────────────\n\n`; const typeNames = { confidence: 'ביטחון עצמי', esteem: 'הערכה עצמית', image: 'דימוי עצמי', awareness: 'מודעות עצמית', anxiety: 'ניהול חרדה' }; exercises.forEach((ex, i) => { txt += `${i + 1}. ${typeNames[ex.type] || ex.type}\n   תאריך: ${new Date(ex.date).toLocaleDateString('he-IL')} ${new Date(ex.date).toLocaleTimeString('he-IL')}\n\n`; }); txt += '───────────────────────────────────────\n              אנשי קשר\n───────────────────────────────────────\n\n'; contacts.forEach((c, i) => { txt += `${i + 1}. ${c.name}: ${c.phone}\n`; }); txt += '\n═══════════════════════════════════════\n        המשך להתחזק! אתה יכול! 💪\n═══════════════════════════════════════\n'; const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'neshama-shleiva-report.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast('הנתונים יוצאו! 📄'); }
+
+        function exportDataExcel() { const exercises = JSON.parse(localStorage.getItem('cbtExercises') || '[]'), typeNames = { confidence: 'ביטחון עצמי', esteem: 'הערכה עצמית', image: 'דימוי עצמי', awareness: 'מודעות עצמית', anxiety: 'ניהול חרדה' }; let csv = '\uFEFF'; csv += 'סוג תרגיל,תאריך,שעה\n'; exercises.forEach(ex => { const d = new Date(ex.date); csv += `${typeNames[ex.type] || ex.type},${d.toLocaleDateString('he-IL')},${d.toLocaleTimeString('he-IL')}\n`; }); csv += '\n\nאנשי קשר\nשם,טלפון\n'; contacts.forEach(c => { csv += `${c.name},${c.phone}\n`; }); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'neshama-shleiva-data.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast('הנתונים יוצאו! 📊'); }
+
+        function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+
+        newAffirmation(); loadTips(); loadContacts(); updateProgress();
+    </script>
+</body>
+</html>
